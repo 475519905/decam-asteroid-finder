@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "decam-asteroid-finder"
+description = "Give it a patch of sky; it searches public DECam archive images for asteroids"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "hanyue" }]
+dynamic = ["version"]
+dependencies = ["astropy>=5.3", "matplotlib", "numpy", "pandas>=2", "requests", "scipy", "sep>=1.2"]
+
+[project.optional-dependencies]
+gpu = ["torch>=2"]
+test = ["pytest", "torch>=2"]
+
+[project.scripts]
+asteroid-finder = "asteroid_finder.cli:main"
+
+[tool.setuptools]
+packages = ["asteroid_finder"]
+
+[tool.setuptools.dynamic]
+version = { attr = "asteroid_finder.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
